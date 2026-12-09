@@ -1,81 +1,51 @@
-# Feature Selection Criteria in Machine Learning
+# NPower Canada: AI & Data Analytics Portfolio
 
-When building predictive models, the goal of feature selection is to identify the smallest subset of variables that yields the maximum predictive power. This file outlines the four core pillars of feature selection criteria used in our workflow.
+Hands-on work from the **NPower Canada AI and Data Analytics (AIDA) program**: SQL database queries, a machine learning model in Python, and advanced Excel analytics.
 
-## 📋 The Four Pillars of Feature Selection
-
-### 1. Relevance to the Target (Predictive Power)
-A feature must share a meaningful relationship with the variable you are trying to predict.
-* **Statistical Significance:** Features should have a measurable statistical relationship with the target (e.g., a high correlation coefficient for linear models, or high mutual information for non-linear models).
-* **Variance Threshold:** Features must exhibit variation. If a column contains the identical value for 99% of your rows (near-zero variance), it provides virtually no information for the model to learn from.
-
-### 2. Redundancy & Collinearity
-Features should provide entirely *new* information, rather than replicating what another feature has already captured.
-* **Low Multicollinearity:** If two features are highly correlated with each other (e.g., `patient_age_in_years` and `patient_birth_year`), one should be omitted. Keeping both introduces noise and destabilizes tree splits or regression coefficients.
-* **Information Uniqueness:** Every added feature should explain a distinct dimension of the variance in the dataset.
-
-### 3. Computational Efficiency & Parsimony
-Including too many features slows down training, increases inference times, and risks overfitting.
-* **The Principle of Parsimony (Occam's Razor):** A simpler model with fewer features is often vastly superior in a production environment due to easier maintenance and faster execution speeds.
-* **Curse of Dimensionality:** Keeping feature counts low prevents data from becoming too sparse, allowing models to find genuine, generalizable patterns.
-
-### 4. Data Quality & Operational Constraints
-A feature might be statistically valuable but functionally or operationally unusable.
-* **Missingness:** If a feature is missing data in a majority of your records, the risk of guessing (imputing) those values often outweighs the benefit of keeping it.
-* **Data Leakage:** Features must not contain information that wouldn't actually be available at the exact moment of prediction (e.g., including future discharge data when predicting a current admission).
-* **Engineering Cost:** Avoid features that require expensive external API calls, immense computational overhead, or fragile upstream pipelines to calculate in real-time.
+![SQL](https://img.shields.io/badge/SQL_Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)
+![Python](https://img.shields.io/badge/Python-pandas_%7C_scikit--learn-3776AB?logo=python&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-Advanced_formulas-217346?logo=microsoftexcel&logoColor=white)
 
 ---
 
-## 🛠️ Feature Selection Approaches
+## Projects
 
-Depending on the criteria above, features can be filtered out using three main algorithmic strategies:
-
-| Approach | How it Works | Common Examples |
-| :--- | :--- | :--- |
-| **Filter Methods** | Evaluates features independently of the model based on their intrinsic statistical properties. | Correlation Matrix, Chi-Square Test, Variance Threshold |
-| **Wrapper Methods** | Uses a machine learning model to evaluate combinations of features, adding or removing them iteratively. | Forward Selection, Backward Elimination, Recursive Feature Elimination (RFE) |
-| **Embedded Methods** | Feature selection happens natively and automatically *during* the model training process. | Lasso (L1) Regression Penalty, **Decision Tree Feature Importances** |
+| # | Project | What it shows | Tools |
+|---|---|---|---|
+| 01 | [**SQL database engineering**](01_sql_database_engineering) | Navigating a database, filtering and sorting, pattern matching, aggregations with `GROUP BY` / `HAVING`, and `INNER` / `LEFT` joins | Microsoft SQL Server (T-SQL) |
+| 02 | [**Predicting hospital readmission**](02_python_machine_learning) | A decision tree that predicts whether a diabetic patient will be readmitted, with feature engineering, class balancing and full evaluation | Python, pandas, scikit-learn |
+| 03 | [**Advanced Excel analytics**](03_advanced_excel_analytics) | Two-way `INDEX`/`MATCH` lookups, error handling with `IFERROR` + `XLOOKUP`, and multi-condition `AND` / `OR` flags | Microsoft Excel |
 
 ---
 
-## 🚀 Getting Started
+## Highlights
 
-To run the machine learning script locally, follow these quick setup steps.
+- **Feature engineering:** turned text age ranges such as `[40-50)` into numbers (`45`) that a model can use.
+- **Imbalanced data:** used `class_weight="balanced"` so the model doesn't just predict the majority class.
+- **Honest evaluation:** reports accuracy, a confusion matrix, precision, recall, F1 and feature importances, not accuracy alone.
+- **Reference guide:** a write-up of [feature selection criteria and methods](02_python_machine_learning/feature_selection_guide.md) (filter, wrapper and embedded).
 
-### Prerequisites
-Make sure you have Python installed, along with the required libraries. You can install them via terminal/command prompt:
-```bash
-pip install pandas scikit-learn
+---
+
+## Repository structure
+
 ```
-
-### Execution
-1. Clone this repository or download the files.
-2. Place the `diabetic_data.csv` dataset in the same directory as the script.
-3. Run the Python model:
-```bash
-python diabetes_readmission_tree.py
+npower-data-analytics-portfolio/
+├── 01_sql_database_engineering/
+│   ├── README.md
+│   └── organizations_master_queries.sql
+├── 02_python_machine_learning/
+│   ├── README.md
+│   ├── diabetes_readmission_tree.py
+│   └── feature_selection_guide.md
+└── 03_advanced_excel_analytics/
+    └── README.md
 ```
 
 ---
 
-## 📊 Model Performance & Evaluation
+## About me
 
-The script evaluates the `DecisionTreeClassifier` (set to a balanced class weight and a max depth of 5) using three core metrics to guarantee transparent evaluation:
+**Ashenafi Abera**, Data Analyst in Edmonton, Alberta. I'm moving from many years in IT support and database administration into data analytics.
 
-### 1. Accuracy Score
-Reflects the overall percentage of correct predictions across both classes.
-
-### 2. Confusion Matrix
-Breaks down the raw count of predictions vs. actual reality:
-* **True Negatives (TN):** Correctly predicted *Not Readmitted*.
-* **False Positives (FP):** Incorrectly predicted *Readmitted*.
-* **False Negatives (FN):** Incorrectly predicted *Not Readmitted*.
-* **True Positives (TP):** Correctly predicted *Readmitted*.
-
-### 3. Classification Report
-Provides granular tracking across precision, recall, and f1-score:
-* **Precision:** Out of all cases flagged as readmitted, how many were actually readmitted?
-* **Recall:** Out of all actual readmissions, how many did the model successfully catch?
-* **F1-Score:** The harmonic mean balancing precision and recall together.
-## Ashenafi Abera
+See also my [IBM Data Analyst capstone project](https://github.com/aabera/ibm-data-analyst-capstone) and my [GitHub profile](https://github.com/aabera).

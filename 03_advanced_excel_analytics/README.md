@@ -1,3 +1,7 @@
+# 📈 Advanced Excel Analytics
+
+Formula patterns for robust, error-proof spreadsheet analysis: dynamic lookups, error handling and multi-condition flags.
+
 ## 🧪 Independent Advanced Practice Framework
 
 To scale my analytical capabilities, I have implemented a secondary evaluation matrix utilizing advanced lookups, error interception arrays, and multi-variable boolean flags.
